@@ -1,0 +1,26 @@
+:root{--bg:#e6e9ee;--panel:#fff;--ink:#1c2533;--mute:#5d6879;--line:#c5ccd7;--tape:#f4c430;--film:#2b3a52;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#151b26;--panel:#202939;--ink:#e8ecf3;--mute:#9aa6b8;--line:#384459;--film:#46597a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#151b26;--panel:#202939;--ink:#e8ecf3;--mute:#9aa6b8;--line:#384459;--film:#46597a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Barlow,system-ui,sans-serif;padding:14px;max-width:1100px;margin-inline:auto}
+h1{font:700 28px 'Barlow Condensed',sans-serif;margin:0}
+header,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+header h1{margin-right:auto}
+button,select,input[type=text],.add{font:600 14px Barlow,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px 12px;cursor:pointer}
+.go{background:var(--tape);border-color:var(--tape);color:#1c2533}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible,.add:focus-within{outline:2px solid var(--tape);outline-offset:2px}
+.add input{position:absolute;opacity:0;width:1px;height:1px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px;margin-top:12px}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
+#screen{background:#000;display:block;max-width:100%;max-height:55vh;margin:0 auto 8px}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px}
+aside label{display:block;margin-bottom:10px;color:var(--mute)}
+aside input,aside select{width:100%;accent-color:var(--tape)}
+#seek{flex:1;accent-color:var(--tape);min-width:120px}
+#strip{display:flex;gap:3px;overflow-x:auto;margin-top:12px;padding:10px 4px;background:var(--panel);border-block:6px dotted var(--line);min-height:90px}
+#strip button{flex:0 0 auto;background:var(--film);color:#fff;border:3px solid transparent;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#strip button.on{border-color:var(--tape)}
+#msg{color:var(--mute);min-height:1.4em;margin:8px 0}
+#result video{max-width:100%;max-height:40vh}
